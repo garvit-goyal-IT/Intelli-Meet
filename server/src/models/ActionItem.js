@@ -5,9 +5,14 @@ const actionItemSchema= new mongoose.Schema({
         type: mongoose.Schema.Types.ObjectId,
         ref: 'meeting'
     },
-    ownedBy: {
+    owner: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "user"
+    },
+    userId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'user',
+        required: true
     },
     taskDescription: {
         type: String,
@@ -20,6 +25,9 @@ const actionItemSchema= new mongoose.Schema({
         type: String,
         enum: ["pending","completed","overdue"],
         default: "pending"
+    },
+    completedAt: {
+        type: String
     }
 },{
     timestamps: true

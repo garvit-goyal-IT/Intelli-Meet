@@ -5,7 +5,7 @@ const meetingSchema= new mongoose.Schema({
         type: String,
         required: true
     },
-    host:{
+    createdBy:{
         type: mongoose.Schema.Types.ObjectId,
         ref: 'user',
         required: true
@@ -14,6 +14,12 @@ const meetingSchema= new mongoose.Schema({
         type: mongoose.Schema.Types.ObjectId,
         ref: 'user'
     }],
+
+    speakers: [{
+        label: String,        // "Speaker A" or "Alice"
+        segments: [String]    // what they said
+    }],
+
     dateTime: {
         type: Date,
         required: true

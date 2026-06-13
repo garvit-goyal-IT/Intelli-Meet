@@ -5,6 +5,12 @@ const decisionSchema= new mongoose.Schema({
         type: mongoose.Schema.Types.ObjectId,
         ref: "meeting"
     },
+    userId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'user',
+        required: true
+    },
+
     decisionText: {
         type: String,
         required: true
@@ -24,9 +30,10 @@ const decisionSchema= new mongoose.Schema({
        option: {type: String},
        reason: {type: String}
     }],
-    embeddings: [{
-        type: Number,
-    }]
+    pineconeId: {
+        type: String,
+        default: ""
+    }
 },{
     timestamps: true
 })

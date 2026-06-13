@@ -5,24 +5,29 @@ const userSchema= new mongoose.Schema({
         type: String,
         required: [true, 'name is required']
     },
-    emailId: {
+    email: {
         type : String, 
         required: [true, "email is required"],
         unique: true
     },
-    profilePicture: {
+    avatar: {
         type: String,
         default: ""
     },
-    password: {
+    passwordHash: {
         type: String,
         select: false
     },
     refreshToken: {
-        type: String,
-        default: "",
+        type: [String],
+        default: [],
         select: false
-    }
+    },
+    authProvider: {
+        type: String,
+        enum : ['google',"local"],
+        default: 'local'
+    },
 },{
     timestamps: true
 })
